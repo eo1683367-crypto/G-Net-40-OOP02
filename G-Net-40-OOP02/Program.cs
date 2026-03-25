@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Security.Principal;
 using System.Threading.Channels;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -161,6 +162,106 @@ namespace G_Net_40_OOP02
 
             // var total = order.TotalPrice;  
 
+            #endregion
+
+
+            #region Part01.Question03
+            // Q3: Look at the following code and answer the questions below:
+
+            //    public class StudentRegister
+            //    {
+            //    private string[] names = new string[5];
+            //    public string this[int index]
+            //    {
+            //        get { return names[index]; }
+            //        set { names[index] = value; }
+            //    }
+
+
+            // a) What is `this[int index]` called? Explain its purpose.
+            // b) What happens if someone writes `register[10] = "Ali";` ? How would you make the indexer safer?
+            // c) Can a class have more than one indexer? If yes, give an example of when that would be useful.
+
+            //-----------------------------------------------------------------------------------------------------
+
+            // Answer:
+
+            // a) `this[int index]` : this called Indexer
+            // It is used to allow an object of a class to be accessed like an array using an index
+            // The purpose of an indexer is to:
+            // Provide controlled access to internal collections or arrays
+            // Enable using object instances with array-like syntax
+            // Support encapsulation while accessing elements
+
+            //------------------------------------------------------------------------------------------------------
+
+            // b) `register[10] = "Ali";` : this is error because array have fixed size [5] this is out of range 
+            //     It throws IndexOutOfRangeException because the index is out of size arr
+            //     we can make the indexer safe by write a logic and apply some validation in set {block} of indexer 
+            //     and check  if (index >= 0 && index < names.Length)  this is protect mis input user
+
+            //------------------------------------------------------------------------------------------------------
+
+            // c) yes , Can a class have more than one indexer This is called overloading indexers
+            //    Indexer overloading is useful when a class needs different ways to access its data.
+            //    Instead of writing multiple methods,
+            //    you can use multiple indexers with different parameter types or numbers to make access simpler
+
+            //    example: 
+
+
+            // public class Book
+            // {
+            //    public string Title { get; set; }
+            //    public string ISBN { get; set; }
+            // }
+
+            // public class Library
+            // {
+            //    private List<Book> books = new List<Book>();
+
+            //    // Add book to library
+            //    public void AddBook(Book book)
+            //    {
+            //        books.Add(book);
+            //    }
+
+            //    // Indexer 1: access by position (like an array)
+            //    public Book this[int index]
+            //    {
+            //        get { return books[index]; }
+            //    }
+
+            //    // Indexer 2: access by ISBN
+            //    public Book this[string isbn]
+            //    {
+            //        get
+            //        {
+            //            foreach (var book in books)
+            //            {
+            //                if (book.ISBN == isbn)
+            //                    return book;
+            //            }
+            //            return null; // not found
+            //        }
+            //    }
+            // }
+            //----------------------------------------------------------------------------------
+            // usage:
+
+            // Library lib = new Library();
+
+            // Add some books
+            // lib.AddBook(new Book { Title = "C# Basics", ISBN = "101" });
+            // lib.AddBook(new Book { Title = "Data Structures", ISBN = "102" });
+
+            // Access by index
+            // Console.WriteLine(lib[0].Title); // Output: C# Basics
+
+            // Access by ISBN
+            // Console.WriteLine(lib["102"].Title); // Output: Data Structures
+
+            //------------------------------------------------------------------------------------
             #endregion
 
 
