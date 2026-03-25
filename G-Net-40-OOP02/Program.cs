@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Security.Principal;
 using System.Threading.Channels;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -265,7 +267,76 @@ namespace G_Net_40_OOP02
             #endregion
 
 
+            #region Part01.Question04
 
-        }
+            //  Q4: Consider the following code and answer the questions below:
+
+            // public class Order
+            // {
+            // public static int TotalOrders = 0;
+            // public string Item;
+
+            // public Order(string item)
+            // {
+            //     Item = item;
+            //     TotalOrders++;
+            // }
+            // }
+
+
+            // a) What does the `static` keyword mean on `TotalOrders`? How is it different from the `Item` field?
+            // b) Can a static method inside `Order` access the `Item` field directly? Why or why not?
+
+            //-------------------------------------------------------------------------------------------------------
+
+            //Answer:
+
+            // a) `static` keyword mean on `TotalOrders` : is class member.
+            //                                             can only access by class name. 
+            //                                             Shared across all usages.
+            //                                             can not depend on object member
+
+            //                                             Console.WriteLine(Order.TotalOrders);
+
+            //    `Item` field : is object member can only access after create new object
+            //                   This is an instance (object) field.
+            //                   Each Order object has its own Item.
+            //                   You must create an object to access it:
+
+            //                   Order o = new Order("Book");
+            //                   Console.WriteLine(o.Item);
+
+            //------------------------------------------------------------------------------------------------------
+
+            // b) no , Can't a static method inside `Order` access the `Item` field directly
+
+            //    example:  
+            //    public class Order
+            // {
+            //    public static int TotalOrders = 0;
+            //    public string Item;
+
+            //    public Order(string item)
+            //    {
+            //        Item = item;
+            //        TotalOrders++;
+            //    }
+
+            //    public static void ShowItem()
+            //    {
+            //        // Console.WriteLine(Item); //  Error: Cannot access instance field 'Item' in static method
+            //    }
+            // }
+
+            // 1) Item is an instance (object) field, which means it exists only when an object of Order is created.
+            // 2) static methods belong to the class itself, not to any specific object.
+            // 3) Since the static method has no reference to a particular object,
+            //    it cannot directly access instance fields like Item.
+
+        #endregion
+
+
+
+    }
     }
 }
