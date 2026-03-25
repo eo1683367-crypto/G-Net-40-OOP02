@@ -132,6 +132,38 @@ namespace G_Net_40_OOP02
             #endregion
 
 
+            #region Part01.Question02
+
+            // Q02: What is the difference between a field and a property in C#?
+            // Can a property contain logic?
+            // Give an example of a read-only property that returns a calculated value.
+
+
+            // Field                   Property
+            // Direct data storage     Controlled access
+            // No validation           Can validate
+            // Breaks encapsulation    Enforces encapsulation
+
+            //----------------------------------------------------------------------------
+
+            //yes , property can contain logic 
+
+            //---------------------------------------------------------------------------
+
+            //example of a read-only property that returns a calculated value:
+
+            // private int quantity;
+            // private decimal unitPrice;
+            // public decimal TotalPrice           
+            // {
+            //     get { return quantity * unitPrice; }  // calculated on the fly
+            // }
+
+            // var total = order.TotalPrice;  
+
+            #endregion
+
+
 
         }
     }
