@@ -1,9 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.IO;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Reflection;
 using System.Security.Principal;
 using System.Threading.Channels;
+using System.Xml.Linq;
+using G_Net_40_OOP02.Classes;
+using G_Net_40_OOP02.Enums;
+using G_Net_40_OOP02.Structs;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace G_Net_40_OOP02
@@ -333,10 +342,101 @@ namespace G_Net_40_OOP02
             // 3) Since the static method has no reference to a particular object,
             //    it cannot directly access instance fields like Item.
 
-        #endregion
+            #endregion
 
 
+            #region Part02
+          //     Console.WriteLine(" ======== Ticket Booking ======== \n");
 
-    }
+          //   //  a.Ask the user to enter data for 3 tickets(movie name, ticket type, seat row, seat number, price).
+          //   //  Create each Ticket and add it to the Cinema.
+
+          //    //create object from Cinema
+          //     Cinema cinema = new();
+          //  //-----------------------------------------------------------------------------------
+
+          //     //Movie Name 
+          //     string MovieName;
+          //     //Seat Location
+          //     char seatRow;
+          //     int seatNumber;
+          //     //Price 
+          //     decimal price;
+
+
+          //  for (int i = 1; i < 4; i++)
+          //  {
+          //      Console.WriteLine($"Enter data Of Ticket {i}:");
+
+          //      //Movie Name
+          //      Console.Write($"Movie Name : ");
+          //      MovieName = Console.ReadLine();
+
+          //      //-----------------------------------------------------------------------------------
+
+          //      //Movie Type
+          //      Console.Write("Ticket Type (0 = Standard , 1 = VIP , 2 = IMAX ) : ");
+          //      if (!Enum.TryParse(Console.ReadLine(), out TicketType ticketType) || (ticketType < 0 || (int)ticketType > 2))
+          //      {
+          //          Console.WriteLine("Invalid Ticket Type");
+          //          return;
+          //      }
+          //      //-----------------------------------------------------------------------------------
+
+          //      //Seat Location
+          //      Console.Write("Seat Row (A-Z): ");
+          //      seatRow = char.Parse(Console.ReadLine());
+
+          //      Console.Write("Seat Number: ");
+          //      seatNumber = int.Parse(Console.ReadLine());
+
+          //      //create instance from SeatLocation
+          //      SeatLocation seatLocation = new SeatLocation(seatRow, seatNumber);
+          //      //-----------------------------------------------------------------------------------
+
+          //      //Price 
+          //      Console.Write("Enter Price : ");
+          //      price = decimal.Parse(Console.ReadLine());
+
+          //      Console.WriteLine();
+          //      //-----------------------------------------------------------------------------------
+
+          //      //Create object from Ticket
+          //      Ticket ticket = new Ticket(MovieName, ticketType, seatLocation, price);
+
+          //      //-----------------------------------------------------------------------------------
+          //      //Add ticket to cinema
+          //      cinema.AddTicket(ticket);
+             
+                
+          //  }
+          // // b.Print all 3 tickets(access by index 0, 1, 2)
+          // // showing: TicketId, MovieName, Type, Seat, Price, and PriceAfterTax.
+
+          //  cinema.PrintAllTickets();
+          //  Console.WriteLine();
+
+          ////  c.Ask the user for a movie name and search for it.Print the result or a "not found" message.
+
+          //  Console.Write("Enter Movie Name To Search : ");
+          //  string SearchMovteName = Console.ReadLine();
+          //  Console.WriteLine();
+          //  cinema.SearchByMovieName(SearchMovteName);
+
+          //  //d.Print the total tickets sold using the method.
+          //  Console.WriteLine(" ======== Statistics ========");
+          //  Console.WriteLine($"Total Ticket Sold: {Ticket.GetTotalTicketsSold()}\n");
+
+
+          //  //e.Generate and print 2 booking references.
+          //  Console.WriteLine($"Booking Reference 1: {BookingHelper.GenerateBookingReference()}");
+          //  Console.WriteLine($"Booking Reference 2: {BookingHelper.GenerateBookingReference()}\n");
+
+          //  //f.Calculate and print the group discount for a group of 5 tickets at 80 EGP each of them.
+          //  Console.WriteLine($"Group Discount (5 tickets x 80 EGP): {BookingHelper.CalcGroupDiscount(5,80)} EGP (10% Off applied)");
+
+
+            #endregion
+        }
     }
 }
